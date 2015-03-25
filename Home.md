@@ -35,8 +35,8 @@ div.text_cell_render{
 <center>
 
 <p class="gap05"<p>
-<h1>Introducton to </h1>
-![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/hadoop-logo.jpg)
+<h1>Introducton to ![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/hadoop-logo.jpg)</h1>
+
 <p class="gap05"<p>
 <h3>Darrell Aucoin</h3>
 
@@ -87,18 +87,16 @@ Data Science
 
 ## Hadoop vs RDBMS (SQL)  
 
-
-|  | RDBMS (SQL) | Hadoop |  
-|--|-------------|--------|  
+|  | SQL | Hadoop |  
+|--|-----|--------|  
 | Data Size | Gigabytes | Terabyte/Petrabytes |  
 | Access | Interactive and batch | Batch |  
-| Updates | Read and write many times | Write once, read many times |  
-| Structure | Static schema (highly structured) | Dynamic schema (Semi-
-structured) |  
+| Updates | Read and write many times |   Write once, read many times | 
 | Integrity | High | Low |  
 | Scaling | Nonlinear | Linear |  
 | Schema | Write-on Schema | Read-on Schema |  
 | Data formating | Normalized | Optimally De-normalized |  
+| Structure | Static schema, highly structured | Dynamic schema, Semi-structured |    
 
 When going from a RDBMS to Hadoop, the biggest trade off is the guanrantee of
 atomicity, consistency, isolation, and durability for scalability.
@@ -614,7 +612,8 @@ $ hdfs [--config confdir] dfs <Cmd> <args>
 |-----|------|-|-------------|------------------|
 | `-get` |  | HDFSfiles localDir | Copy HDFSfiles to localDest |  |
 | `-getmerge` |  | HDFSfiles localDir | Concatenate HDFSfiles to localDest |  |
-|
+
+
 - More commands are on the cheatsheet attached
 
 ### HDFS File Command Examples
@@ -690,8 +689,7 @@ streaming-*.jar \
 | `-output` | dir | Output location |   
 | `-mapper` | executable | Mapper executable |  
 | `-reducer` | executable | Reducer executable |  
-| `-file` | filename | File that needs to be sent to clusters (Mappers, reducer,
-combiners and other files they need) |  
+| `-file` | filename | File that needs to be sent to clusters (Mappers, reducer, combiners and other files they need) |  
 
 
 ```
@@ -701,14 +699,12 @@ streaming-*.jar \
 ```
 
 
-| Cmd | | Description |
-|-----|-|-------------|
-| `-combiner` | executable | Combiner executable |
-| `-inputformat` | JavaClassName | Java Class specifying format of key-value
-pairs of text class for input. TextInputFormat is default |
-| `-outputformat` | JavaClassName | Java Class specifying format of key-value
-pairs of text class for output. TextOutputFormat is default |
-| `-numReduceTasks` | integer | The number of reducers to use |
+| Cmd | | Description |  
+|-----|-|-------------|  
+| `-combiner` | executable | Combiner executable |  
+| `-inputformat` | JavaClassName | Java Class specifying format of key-value pairs of text class for input. TextInputFormat is default |   
+| `-outputformat` | JavaClassName | Java Class specifying format of key-value pairs of text class for output. TextOutputFormat is default |    
+| `-numReduceTasks` | integer | The number of reducers to use |  
 
 
 ```
@@ -756,15 +752,13 @@ be written in Java.
 ### Built-in Counters
 For Hadoop 2.x
 
-| Group | Name/Enum |
-|-------|-----------|
-| MapReduce Task Counters | org.apache.hadoop.mapreduce.TaskCounter |
-| Job Counters | org.apache.hadoop.mapreduce.JobCounter |
-| Filesystem Counters | org.apache.hadoop.mapreduce.FileSystemCounter |
-| File Input Format Counters |
-org.apache.hadoop.mapreduce.lib.input.FileInputFormatCounter |
-| File Output Format Counters |
-org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter |
+| Group | Name/Enum |  
+|-------|-----------|  
+| MapReduce Task Counters | org.apache.hadoop.mapreduce.TaskCounter |  
+| Job Counters | org.apache.hadoop.mapreduce.JobCounter |  
+| Filesystem Counters | org.apache.hadoop.mapreduce.FileSystemCounter |  
+| File Input Format Counters | org.apache.hadoop.mapreduce.lib.input.FileInputFormatCounter |  
+| File Output Format Counters | org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter |  
 
 #### Task Counters
 
@@ -778,37 +772,34 @@ org.apache.hadoop.mapreduce.lib.output.FileOutputFormatCounter |
 | COMBINE_OUTPUT_RECORDS | Number of output records produced by combiners |
 | REDUCE_OUTPUT_RECORDS | Number of output records produced by reducers |
 
-| Counter | Description |
-|---------|-------------|
-| MAP_INPUT_RECORDS | Number of input records consumed |
-| COMBINE_INPUT_RECORDS | Number of input records consumed by combiners |
-| REDUCE_INPUT_GROUPS | Number of distinct key groups consumed by reducers |
-| REDUCE_INPUT_RECORDS | Number of input records consumed by reducers |
-| MAP_OUTPUT_RECORDS | Number of output records by mappers |
-| COMBINE_OUTPUT_RECORDS | Number of output records produced by combiners |
-| REDUCE_OUTPUT_RECORDS | Number of output records produced by reducers |
-| MAP_SKIPPED_RECORDS | Number of skipped input records |
-| MAP_INPUT_BYTES | Number of uncompressed bytes consumed |
-| MAP_OUTPUT_BYTES | Number of uncompressed bytes by mappers |
-| MAP_OUTPUT_MATERIALIZED_BYTES | Number of bytes by mappers to HD |
-| REDUCE_SKIPPED_GROUPS | Number of distinct keys skipped by reducers |
-| REDUCE_SKIPPED_RECORDS | Number of input records skipped by reducers |
-| REDUCE_SHUFFLE_BYTES | Number of bytes of map output copied by shuffle to
-reducers |
-| SPILLED_RECORDS | Number of records spilled to disk by mappers and reducers |
-| CPU_MILLISECONDS | Cumulative CPU time for a task in miliseconds |
-| PHYSICAL_MEMORY_BYTES | The physical memory being used by a task in bytes |
-| VIRTUAL_MEMORY_BYTES | The virtual memory being used by a task in bytes |
-| COMMITTED_HEAP_BYTES | Total amount of memory available in the JVM in bytes |
-| SHUFFLED_MAPS | Number of files transferred from mappers to reducers by
-shuffle  |
-| FAILED_SHUFFLE | Number of failed file transfers to reducers by shuffle |
-| MERGED_MAP_OUTPUTS | Number of map outputs that have been merged in reducer |
-| BYTES_READ | Number of bytes read by mapper and reducers |
-| BYTES_WRITTEN | Number of bytes written by mappers and reducers |
-| SPLIT_RAW_BYTES | Bytes of input-split objects read by mappers. This is split
-metadata. |
-| GC_TIME_MILLIS | Milliseconds for garbage collection in tasks |
+| Counter | Description |  
+|---------|-------------|  
+| MAP_INPUT_RECORDS | Number of input records consumed |  
+| COMBINE_INPUT_RECORDS | Number of input records consumed by combiners |  
+| REDUCE_INPUT_GROUPS | Number of distinct key groups consumed by reducers |  
+| REDUCE_INPUT_RECORDS | Number of input records consumed by reducers |  
+| MAP_OUTPUT_RECORDS | Number of output records by mappers |  
+| COMBINE_OUTPUT_RECORDS | Number of output records produced by combiners |  
+| REDUCE_OUTPUT_RECORDS | Number of output records produced by reducers |  
+| MAP_SKIPPED_RECORDS | Number of skipped input records |  
+| MAP_INPUT_BYTES | Number of uncompressed bytes consumed |  
+| MAP_OUTPUT_BYTES | Number of uncompressed bytes by mappers |  
+| MAP_OUTPUT_MATERIALIZED_BYTES | Number of bytes by mappers to HD |  
+| REDUCE_SKIPPED_GROUPS | Number of distinct keys skipped by reducers |  
+| REDUCE_SKIPPED_RECORDS | Number of input records skipped by reducers |  
+| REDUCE_SHUFFLE_BYTES | Number of map output bytes copied by shuffle to reducers |  
+| SPILLED_RECORDS | Number of records spilled to disk by mappers and reducers |  
+| CPU_MILLISECONDS | Cumulative CPU time for a task in miliseconds |  
+| PHYSICAL_MEMORY_BYTES | The physical memory being used by a task in bytes |  
+| VIRTUAL_MEMORY_BYTES | The virtual memory being used by a task in bytes |  
+| COMMITTED_HEAP_BYTES | Total amount of memory available in the JVM in bytes |  
+| SHUFFLED_MAPS | Number of files transferred from mappers to reducers by shuffle |  
+| FAILED_SHUFFLE | Number of failed file transfers to reducers by shuffle |  
+| MERGED_MAP_OUTPUTS | Number of map outputs that have been merged in reducer |  
+| BYTES_READ | Number of bytes read by mapper and reducers |  
+| BYTES_WRITTEN | Number of bytes written by mappers and reducers |  
+| SPLIT_RAW_BYTES | Bytes of input-split objects read by mappers |  
+| GC_TIME_MILLIS | Milliseconds for garbage collection in tasks |  
 
 #### File Input Format Counters
 | Counter | Description |
