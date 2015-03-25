@@ -35,7 +35,7 @@ div.text_cell_render{
 <center>
 
 <p class="gap05"<p>
-<h1>Introducton to ![alt text](Images/hadoop-logo.jpg)</h1>
+<h1>Introducton to ![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/hadoop-logo.jpg)</h1>
 
 <p class="gap05"<p>
 <h3>Darrell Aucoin</h3>
@@ -120,7 +120,7 @@ distributed file system (HDFS for Hadoop).
 - Hadoop is distributed system, meaning it's an interconnected system of
 computers that looks to the user as just one single entity.
 <center>
-![alt text](Images/Distributed_Hadoop.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/Distributed_Hadoop.png)
 </center>
 
 - When a client submits a MapReduce Job, the job is split into several tasks and
@@ -275,7 +275,7 @@ defined map function in the form of a key-value pair on each map cluster.
 - The key is positional information (the number of bytes from start of file) and
 the value is the chunk of data composing a single record.
 
-![alt text](images/MapReduceInput.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReduceInput.png)
 
 - In hadoop, each map task's is an input split which is usually simply a HDFS
 block
@@ -288,7 +288,7 @@ information from the next block in the series
 
 __Map__ _User defined function_ outputing intermediate key-value pairs for the
 reducers
-![alt text](images/MapReduceMapper.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReduceMapper.png)
 
 __key__ ($k_{2}$): Later, MapReduce will group and possibly aggregate data
 according to these keys, choosing the right keys is here is important for a good
@@ -300,15 +300,15 @@ __value__ ($v_{2}$): The data to be grouped according to it's keys.
 
 __Combiner__ _User defined function_ that aggregates data according to
 intermediate keys on a mapper node
-![alt text](images/MapReduceCombiner.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReduceCombiner.png)
 
 - This can usually reduce the amount of data to be sent over the network
 increasing efficiency
-![alt text](images/combiner.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/combiner.png)
 
 - Combiner should be written with the idea that it is executed over most but not
 all map tasks. ie. 
-![alt text](images/combiner_key_value.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/combiner_key_value.png)
 
 - Usually very similar or the same code as the reduce method.
 
@@ -316,7 +316,7 @@ all map tasks. ie.
 
 __Partitioner__ Sends intermediate key-value pairs (k,v) to reducer by
 $$\mbox{Reducer}=\mbox{hash}\left(\mbox{k}\right)\pmod{R}$$
-![alt text](images/MapReducePartitioner.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReducePartitioner.png)
 
 - will usually result in a roughly balanced load accross the reducers while
 ensuring that all key-value pairs are grouped by their key on a single reducer.
@@ -328,19 +328,19 @@ harddrive and grouped by which reduce they will be sent to and their key.
 ## Shuffle and Sort
 
 __Shuffle and Sort__ On reducer node, sorts by key to help group equivalent keys
-![alt text](images/MapReduceSort.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReduceSort.png)
 
 ## Reduce
 
 __Reduce__ _User Defined Function_ that aggregates data (v) according to keys
 (k) to send key-value pairs to output
-![alt text](images/MapReduceReduce.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReduceReduce.png)
 
 ## Output Format
 
 __Output Format__ Translates final key-value pairs to file format (tab-seperated
 by default).
-![alt text](images/MapReduceOutput.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReduceOutput.png)
 
 ## MapReduce Example: Word Count
 
@@ -902,10 +902,10 @@ reduce function, or
     - NULL means no combiner is used.
 
 - __input.format__ Input format specification, see make.input.format
-![alt text](Images/input.format.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/input.format.png)
 
 - __output.format__ Output format specification, see make.output.format
-![alt text](Images/output.format.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/output.format.png)
 
 ## rmr2: keyval
 
@@ -1154,14 +1154,14 @@ rmr.options(backend = c("hadoop", "local"),
 - __backend__ Use either hadoop, or the current R interpreter, sequentially, for
 learning and debugging.
 
-![alt text](Images/backend.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/backend.png)
 
 - __profile.nodes__ Collect profiling and memory information when running
 additional R interpreters (besides the current one) on the cluster. No effect on
 the local backend, use Rprof instead. For backward compatibility, "calls" is
 equivalent to TRUE and "off" to FALSE
 
-![alt text](Images/profile.nodes.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/profile.nodes.png)
 
 __Rprof__ when we are running on local mode (using `rmr.options(backend =
 "local")` ). When local mode is turned on, hadoop is never run but a simulation
@@ -1224,7 +1224,7 @@ enough for R to easily handle i.e.
 $$n\gg p$$
 
 We know from linear regression, that our estimate of $\hat{\beta}$:
-![alt text](Images/linear_reg1.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/linear_reg1.png)
 
 $\left(X^{T}X\right)_{p\times p}$ and $\left(X^{T}y\right)_{p\times1}$ is small
 enough for R to solve for $\hat{\beta}$, thus we only need $X^{T}X,X^{T}y$ to
@@ -1232,7 +1232,7 @@ get $\hat{\beta}$.
 
 To break up this calculation we break our matrix $X$ into submatricies $X_{i}$:  
 
-![alt text](Images/linear_reg.png)
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/linear_reg.png)
 
 ```
 Sys.setenv("HADOOP_PREFIX"="/usr/local/hadoop/2.5.2")
