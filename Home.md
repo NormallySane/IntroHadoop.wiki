@@ -88,8 +88,8 @@ Data Science
 
 ## Hadoop vs RDBMS (SQL)  
 
-|  | SQL | Hadoop |  
-|--|-----|--------|  
+| t | SQL | Hadoop |  
+|---|-----|--------|  
 | Data Size | Gigabytes | Terabyte/Petrabytes |  
 | Access | Interactive and batch | Batch |  
 | Updates | Read and write many times |   Write once, read many times | 
@@ -314,6 +314,8 @@ all map tasks. ie.
 ## Partitioner
 
 __Partitioner__ Sends intermediate key-value pairs (k,v) to reducer by
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/Reducer_hash.png)
+
 $$\mbox{Reducer}=\mbox{hash}\left(\mbox{k}\right)\pmod{R}$$
 ![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/MapReducePartitioner.png)
 
@@ -1452,3 +1454,4 @@ blobs
 
 - Can process the file using a script, reading line by line and then write to
 file as needed
+
