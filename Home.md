@@ -345,8 +345,7 @@ by default).
 
 ## MapReduce Example: Word Count
 
-![alt text](http://xiaochongzhang.me/blog/wp-
-content/uploads/2013/05/MapReduce_Work_Structure.png)
+![alt text](http://xiaochongzhang.me/blog/wp-content/uploads/2013/05/MapReduce_Work_Structure.png)
 Image Source: [Xiaochong Zhang's Blog](http://xiaochongzhang.me/blog/)
 
 # HDFS Operation
