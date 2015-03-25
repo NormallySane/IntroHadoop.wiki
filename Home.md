@@ -35,7 +35,8 @@ div.text_cell_render{
 <center>
 
 <p class="gap05"<p>
-<h1>Introducton to ![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/hadoop-logo.jpg)</h1>
+<h1>Introducton to </h1>
+![alt text](https://github.com/NormallySane/IntroHadoop/blob/master/images/hadoop-logo.jpg)
 
 <p class="gap05"<p>
 <h3>Darrell Aucoin</h3>
@@ -1451,4 +1452,3 @@ blobs
 
 - Can process the file using a script, reading line by line and then write to
 file as needed
-
